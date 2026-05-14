@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚔 מקשי GTA V LSPDFR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1218;
+    --card: #1a1f2b;
+    --card-hover: #232938;
+    --border: #2a3142;
+    --text: #e8eaed;
+    --text-muted: #8b92a6;
+    --accent: #4f9eff;
+    --accent-hover: #6cb0ff;
+    --key-bg: #2d3548;
+    --key-border: #404a63;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  body.light {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --card-hover: #f0f3f8;
+    --border: #e1e6ee;
+    --text: #1a1f2b;
+    --text-muted: #5a6478;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --key-bg: #eef2f8;
+    --key-border: #c8d2e0;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 30px 20px 40px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 100%);
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(79, 158, 255, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: white;
+    margin-bottom: 10px;
+    position: relative;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+
+  .subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    position: relative;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 18px 14px 50px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 1rem;
+    transition: all 0.2s;
+    direction: rtl;
+  }
+
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(79, 158, 255, 0.15);
+  }
+
+  .search-box::before {
+    content: "🔍";
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+
+  .theme-toggle, .clear-btn {
+    padding: 12px 20px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .theme-toggle:hover, .clear-btn:hover {
+    background: var(--card-hover);
+    border-color: var(--accent);
+  }
+
+  .stats {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .stats strong { color: var(--accent); font-size: 1.1rem; }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 16px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); }
+
+  .filter-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+
+  .category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+
+  .category:hover { border-color: var(--accent); }
+
+  .category-header {
+    padding: 18px 20px;
+    background: linear-gradient(135deg, rgba(79, 158, 255, 0.12), rgba(67, 56, 202, 0.08));
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .category-emoji {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .category-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .category-count {
+    margin-right: auto;
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .action-list {
+    padding: 8px 0;
+  }
+
+  .action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+    transition: background 0.15s;
+  }
+
+  .action:last-child { border-bottom: none; }
+  .action:hover { background: var(--card-hover); }
+
+  .action-name {
+    color: var(--text);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+
+  .keys {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .key {
+    background: var(--key-bg);
+    border: 1px solid var(--key-border);
+    border-bottom: 3px solid var(--key-border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    min-width: 28px;
+    text-align: center;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+  }
+
+  .key-plus {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 0 2px;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    grid-column: 1 / -1;
+  }
+
+  .no-results-emoji {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .categories { grid-template-columns: 1fr; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .theme-toggle, .clear-btn { width: 100%; }
+  }
+
+  .hidden { display: none !important; }
+
+  mark {
+    background: rgba(79, 158, 255, 0.3);
+    color: var(--text);
+    padding: 1px 3px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🚔 מקשי GTA V LSPDFR</h1>
+    <div class="subtitle">רשימת כל המקשים המוגדרים בתוספים שלך · מסודר וניתן לחיפוש</div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="חיפוש... (תוסף, פעולה או מקש)" autocomplete="off">
+    </div>
+    <button class="clear-btn" onclick="clearSearch()">🗑️ נקה</button>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 מצב</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="categories" id="categories"></div>
+
+  <div class="no-results hidden" id="noResults">
+    <div class="no-results-emoji">🔎</div>
+    <div>לא נמצאו תוצאות לחיפוש</div>
+  </div>
+
+  <footer>
+    📅 עודכן: מאי 2026 · 🎮 GTA V Legacy + LSPDFR 0.4 · ⚙️ הקבצים הוגדרו ידנית
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    emoji: "🚔", name: "LSPDFR (בסיס)", group: "core",
+    actions: [
+      ["תפריט מרדף", ["N"]],
+      ["תפריט תגבורת", ["B"]],
+      ["דוח פשע", ["B"]],
+      ["מחשב משטרה", ["Q"]],
+      ["עלייה / ירידה ממשמרת", ["E"]],
+      ["אישור קריאה", ["Y"]],
+      ["חבירה / עזיבת מרדף", ["G"]],
+      ["חיפוש על אדם", ["Q"]],
+      ["התחל עצירת תנועה", ["Left Shift"]],
+      ["סיוע ברכב / מעצר", ["E"]],
+      ["טוגל סירנה", ["J"]],
+      ["חקירת אובייקט", ["O"]],
+      ["רמז חקירה", ["Left Alt"]],
+      ["סיום קריאה", ["End"]],
+    ]
+  },
+  {
+    emoji: "👮", name: "LSPDFR Enhanced", group: "core",
+    actions: [
+      ["תפריט ראשי (קריירות)", ["F6"]],
+      ["מלאי", ["F5"]],
+      ["טוגל HUD", ["F7"]],
+      ["טוגל Blips", ["F12"]],
+      ["אינטראקציה", ["T"]],
+    ]
+  },
+  {
+    emoji: "⚖️", name: "LSPDFR+ (Court System)", group: "core",
+    actions: [
+      ["תפריט טקטיקות מרדף", ["Shift", "U"]],
+      ["תפריט כרטיסים", ["Shift", "I"]],
+      ["תפריט עצירת תנועה", ["F2"]],
+      ["תפריט בית משפט", ["F9"]],
+    ]
+  },
+  {
+    emoji: "🚧", name: "Automatic Roadblocks", group: "pursuit",
+    actions: [
+      ["תפריט חסימות", ["Ctrl", "F6"]],
+      ["שליחת חסימה במרדף", ["Shift", "E"]],
+      ["חסום רחוב קרוב", ["Ctrl", "E"]],
+      ["נקה הכל", ["Ctrl", "C"]],
+    ]
+  },
+  {
+    emoji: "🆘", name: "Ultimate Backup", group: "backup",
+    actions: [
+      ["תפריט תגבורת", ["Numpad +"]],
+      ["שחרר את כל היחידות", ["Enter"]],
+      ["כפתור פאניק", ["Right Ctrl", "Numpad 0"]],
+      ["תגבורת קבוצתית", ["Right Ctrl", "Numpad 1"]],
+      ["אינטראקציה עם K9", ["Numpad 2"]],
+    ]
+  },
+  {
+    emoji: "🚓", name: "Traffic Policer", group: "traffic",
+    actions: [
+      ["טוגל Speed Checker", ["F5"]],
+      ["תפריט Road Management", ["L"]],
+      ["בריתליזר (אלכוהול)", ["Shift", "O"]],
+      ["בדיקת סמים", ["Ctrl", "O"]],
+      ["קנס חניה", ["Ctrl", "P"]],
+      ["רכב עוקב אחריך", ["Ctrl", "T"]],
+      ["חיקוי תנועה", ["Ctrl", "M"]],
+      ["Custom Pullover Location", ["Ctrl", "W"]],
+      ["תיקון רכב מקולקל", ["T"]],
+      ["סימון מפה", ["7"]],
+      ["בית משפט (Court)", ["0"]],
+      ["שים שלט", ["Ctrl", "J"]],
+      ["הסר את כל השלטים", ["."]],
+    ]
+  },
+  {
+    emoji: "⚓", name: "Coastal Callouts", group: "callouts",
+    actions: [
+      ["תפריט ראשי", ["]"]],
+      ["תפריט Hoist", ["K"]],
+      ["חיבור Hoist", ["Numpad *"]],
+      ["העלאת Hoist", ["Shift", "Numpad -"]],
+      ["הורדת Hoist", ["Shift", "Numpad +"]],
+      ["תפיסת אדם (Grab)", ["Shift", "G"]],
+      ["שים אדם ברכב", ["G"]],
+      ["טוגל גלגל הצלה", [","]],
+      ["משוך פנימה גלגל הצלה", ["Enter"]],
+      ["שחרר נפגע מגלגל", ["Numpad /"]],
+      ["בקש דחיפת סירה", ["Q"]],
+      ["מצלמת הליקופטר", ["U"]],
+      ["ראיית לילה", ["Numpad 9"]],
+      ["ראיית חום", ["Numpad 3"]],
+    ]
+  },
+  {
+    emoji: "📞", name: "Callout Interface", group: "callouts",
+    actions: [
+      ["רשימת קריאות", ["9"]],
+      ["כפיית קריאה רנדומלית", ["Ctrl", "Shift", "F1"]],
+      ["טוגל טרמינל", ["Numpad 6"]],
+      ["טוגל ALPR", ["Numpad 5"]],
+    ]
+  },
+  {
+    emoji: "🎬", name: "Callout Launcher", group: "callouts",
+    actions: [
+      ["תפריט קריאות", ["Ctrl", "F1"]],
+    ]
+  },
+  {
+    emoji: "🏍️", name: "MC Callouts", group: "callouts",
+    actions: [
+      ["תפריט MC", ["F1"]],
+      ["תפריט קריאות", ["Delete"]],
+      ["דלג זמן", ["="]],
+      ["אינטראקציה", ["Y"]],
+    ]
+  },
+  {
+    emoji: "📋", name: "ReportsPlus", group: "tools",
+    actions: [
+      ["תפריט דוחות", ["F4"]],
+    ]
+  },
+  {
+    emoji: "💻", name: "CompuLite", group: "tools",
+    actions: [
+      ["מחשב", ["E"]],
+      ["טאבלט", ["Ctrl", "Numpad 0"]],
+      ["תן דוח / Citation", ["Ctrl", "Page Down"]],
+    ]
+  },
+  {
+    emoji: "🔫", name: "Kinetic (נשק)", group: "tools",
+    actions: [
+      ["תפריט נשק", ["Ctrl", "K"]],
+      ["מתקן נשק ברכב", ["Ctrl", "Q"]],
+      ["הרם נורית (Flare)", ["C"]],
+    ]
+  },
+  {
+    emoji: "🗺️", name: "HUD Controller", group: "tools",
+    actions: [
+      ["טוגל רדאר", ["F3"]],
+    ]
+  },
+  {
+    emoji: "📷", name: "ALPR Lite", group: "tools",
+    actions: [
+      ["טוגל ALPR", ["F8"]],
+    ]
+  },
+  {
+    emoji: "🔦", name: "Spotlight (פנס)", group: "tools",
+    actions: [
+      ["עורך פנס", ["Insert"]],
+      ["טוגל פנס", ["I"]],
+      ["טוגל מעקב", ["Numpad 3"]],
+      ["מצב חיפוש", ["Numpad ."]],
+    ]
+  },
+  {
+    emoji: "🚑", name: "Better EMS", group: "backup",
+    actions: [
+      ["תפריט EMS", ["\\"]],
+      ["קרא אמבולנס", [";"]],
+      ["קרב יותר", ["Numpad /"]],
+      ["בטל", ["Numpad 7"]],
+      ["עצור פה", ["Numpad -"]],
+    ]
+  },
+  {
+    emoji: "🛑", name: "StopThePed", group: "interaction",
+    actions: [
+      ["עצור אדם (פעמיים)", ["X"]],
+      ["תפריט קונטקסט", ["V"]],
+      ["רדיפה בנשק שלוף", ["Shift", "Y"]],
+      ["תפיסה מהירה", ["Ctrl", "G"]],
+      ["טאקל", ["Backspace"]],
+      ["ריצה מהירה", ["Caps Lock"]],
+      ["חיפוש", ["F10"]],
+      ["קרא תחבורת אסירים", ["8"]],
+    ]
+  },
+  {
+    emoji: "🌆", name: "Immersive Ambient Events", group: "callouts",
+    actions: [
+      ["תפריט אירועים", ["`"]],
+    ]
+  },
+  {
+    emoji: "🛣️", name: "HWY Callouts", group: "callouts",
+    actions: [
+      ["פעולה", ["Ctrl", "Y"]],
+    ]
+  },
+  {
+    emoji: "🪖", name: "Seatbelt", group: "interaction",
+    actions: [
+      ["חגורת בטיחות", ["Ctrl", "Left Shift"]],
+    ]
+  },
+  {
+    emoji: "🔥", name: "Pyro Plugins / SuperCallouts", group: "callouts",
+    actions: [
+      ["תפריט Pyro", ["Home"]],
+    ]
+  },
+  {
+    emoji: "🚸", name: "PoliceTape", group: "tools",
+    actions: [
+      ["תפריט סרט משטרתי", ["Ctrl", "G"]],
+      ["התחל סרט", ["Shift", "H"]],
+    ]
+  },
+  {
+    emoji: "🎙️", name: "GrammarPolice (רדיו)", group: "radio",
+    actions: [
+      ["תפריט פעולות (Interface)", ["Ctrl", "F3"]],
+      ["רדיו ויזואלי", ["Ctrl", "R"]],
+      ["הגדרות", ["Ctrl", "F2"]],
+      ["פנוי (Clear)", ["Ctrl", "F7"]],
+      ["לא (No)", ["Ctrl", "F8"]],
+      ["בזירה (Scene)", ["Ctrl", "F10"]],
+      ["בעצירת תנועה", ["Ctrl", "F11"]],
+      ["כן (Yes)", ["Ctrl", "F12"]],
+    ]
+  },
+  {
+    emoji: "👔", name: "EUP (מדים)", group: "tools",
+    actions: [
+      ["תפריט מדים", ["F11"]],
+    ]
+  },
+  {
+    emoji: "🚗", name: "Add-on Spawner", group: "tools",
+    actions: [
+      ["תפריט רכבים", ["Pause / Break"]],
+    ]
+  },
+  {
+    emoji: "💡", name: "ELS-V (תאורה חירומית)", group: "vehicle",
+    actions: [
+      ["תאורת שלב (Lightstage)", ["J"]],
+      ["תאורה משנית", ["K"]],
+      ["תאורת אזהרה", ["L"]],
+      ["Cruise Lights", ["["]],
+      ["Takedown Lights", ["]"]],
+      ["Blackout", ["\\"]],
+      ["סירנה", ["G"]],
+      ["שינוי תבנית ראשית", ["U"]],
+      ["שינוי תבנית משנית", ["I"]],
+      ["שינוי תבנית אזהרה", ["O"]],
+      ["צופר אוויר", ["Y"]],
+      ["צופר ידני", ["T"]],
+      ["צליל סירנה 1", ["1"]],
+      ["צליל סירנה 2", ["2"]],
+      ["צליל סירנה 3", ["3"]],
+      ["צליל סירנה 4", ["4"]],
+      ["צליל סירנה 5", ["5"]],
+      ["צליל סירנה 6", ["6"]],
+      ["תפריט מידע", ["P"]],
+      ["נעילת מקשים", ["Scroll Lock"]],
+    ]
+  },
+  {
+    emoji: "🎯", name: "Callouts נוספים", group: "callouts",
+    actions: [
+      ["Yobbin Callouts - אינטראקציה", ["Y"]],
+      ["Kuchera Callouts - אינטראקציה", ["Y"]],
+      ["Campus Callouts - דיאלוג", ["Y"]],
+      ["Qwaned Callouts - אינטראקציה", ["Y"]],
+      ["686 Callouts - אינטראקציה", ["Y"]],
+      ["Riskier Traffic Stops - חזור לרכב", ["Y"]],
+    ]
+  },
+];
+
+const GROUPS = {
+  all: { name: "הכל", emoji: "📋" },
+  core: { name: "ליבה", emoji: "🚔" },
+  callouts: { name: "קריאות", emoji: "📞" },
+  pursuit: { name: "מרדפים", emoji: "🚨" },
+  backup: { name: "תגבורת", emoji: "🆘" },
+  traffic: { name: "תנועה", emoji: "🚓" },
+  interaction: { name: "אינטראקציה", emoji: "🛑" },
+  tools: { name: "כלים", emoji: "🔧" },
+  radio: { name: "רדיו", emoji: "🎙️" },
+  vehicle: { name: "רכב", emoji: "💡" },
+};
+
+let activeFilter = 'all';
+let searchTerm = '';
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function highlight(text, term) {
+  if (!term) return text;
+  const re = new RegExp(`(${escapeRegex(term)})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function render() {
+  const container = document.getElementById('categories');
+  const noResults = document.getElementById('noResults');
+  container.innerHTML = '';
+
+  const term = searchTerm.toLowerCase().trim();
+  let totalShown = 0;
+  let categoriesShown = 0;
+
+  DATA.forEach(category => {
+    if (activeFilter !== 'all' && category.group !== activeFilter) return;
+
+    const matchedActions = category.actions.filter(([name, keys]) => {
+      if (!term) return true;
+      const nameMatch = name.toLowerCase().includes(term);
+      const pluginMatch = category.name.toLowerCase().includes(term);
+      const keyMatch = keys.some(k => k.toLowerCase().includes(term));
+      return nameMatch || pluginMatch || keyMatch;
+    });
+
+    if (matchedActions.length === 0) return;
+
+    categoriesShown++;
+    totalShown += matchedActions.length;
+
+    const card = document.createElement('div');
+    card.className = 'category';
+
+    const header = document.createElement('div');
+    header.className = 'category-header';
+    header.innerHTML = `
+      <div class="category-emoji">${category.emoji}</div>
+      <div class="category-title">${highlight(category.name, term)}</div>
+      <div class="category-count">${matchedActions.length}</div>
+    `;
+    card.appendChild(header);
+
+    const list = document.createElement('div');
+    list.className = 'action-list';
+
+    matchedActions.forEach(([name, keys]) => {
+      const row = document.createElement('div');
+      row.className = 'action';
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'action-name';
+      nameEl.innerHTML = highlight(name, term);
+
+      const keysEl = document.createElement('div');
+      keysEl.className = 'keys';
+      keys.forEach((k, i) => {
+        if (i > 0) {
+          const plus = document.createElement('span');
+          plus.className = 'key-plus';
+          plus.textContent = '+';
+          keysEl.appendChild(plus);
+        }
+        const key = document.createElement('span');
+        key.className = 'key';
+        key.innerHTML = highlight(k, term);
+        keysEl.appendChild(key);
+      });
+
+      row.appendChild(nameEl);
+      row.appendChild(keysEl);
+      list.appendChild(row);
+    });
+
+    card.appendChild(list);
+    container.appendChild(card);
+  });
+
+  const totalActions = DATA.reduce((sum, c) => sum + c.actions.length, 0);
+  const totalCategories = DATA.length;
+  document.getElementById('stats').innerHTML = `
+    <div>📦 קטגוריות: <strong>${categoriesShown}</strong> / ${totalCategories}</div>
+    <div>⌨️ פעולות: <strong>${totalShown}</strong> / ${totalActions}</div>
+    ${term ? `<div>🔍 חיפוש פעיל: <strong>"${term}"</strong></div>` : ''}
+  `;
+
+  noResults.classList.toggle('hidden', totalShown > 0);
+}
+
+function buildFilters() {
+  const container = document.getElementById('filters');
+  Object.entries(GROUPS).forEach(([key, {name, emoji}]) => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (key === 'all' ? ' active' : '');
+    btn.innerHTML = `${emoji} ${name}`;
+    btn.onclick = () => {
+      activeFilter = key;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  searchTerm = '';
+  render();
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value;
+  render();
+});
+
+if (localStorage.getItem('theme') === 'light') {
+  document.body.classList.add('light');
+}
+
+buildFilters();
+render();
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') clearSearch();
+  if (e.key === '/' && document.activeElement.id !== 'searchInput') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+</script>
+</body>
+</html>
